@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Golazo Store - Tienda de Fútbol</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to right, #007BFF, #00CFFF);
+      color: #fff;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background-color: #002C6D;
+      padding: 20px;
+      text-align: center;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 2.5em;
+    }
+    header p {
+      margin-top: 5px;
+      font-size: 1.2em;
+      color: #ccc;
+      font-style: italic;
+    }
+    .seccion {
+      padding: 20px;
+    }
+    .seccion h2 {
+      border-bottom: 2px solid #fff;
+      padding-bottom: 5px;
+      margin-bottom: 15px;
+    }
+    .productos {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+    }
+    .producto {
+      background-color: #fff;
+      color: #000;
+      border-radius: 10px;
+      width: 180px;
+      padding: 10px;
+      text-align: center;
+      box-shadow: 0 0 8px rgba(0,0,0,0.2);
+      transition: transform 0.2s ease;
+    }
+    .producto:hover {
+      transform: translateY(-5px);
+    }
+    .producto img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 5px;
+    }
+    .producto h4 {
+      margin: 10px 0 5px;
+    }
+    .producto p {
+      margin: 0 0 10px;
+      font-weight: bold;
+    }
+    .producto button {
+      background-color: #007BFF;
+      color: white;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: background-color 0.3s ease;
+    }
+    .producto button:hover {
+      background-color: #005BB5;
+    }
+    .carrito {
+      background-color: #E6F0FF;
+      color: #000;
+      padding: 20px;
+      border-radius: 10px;
+      margin: 20px auto;
+      max-width: 600px;
+    }
+    .carrito h3 {
+      margin-top: 0;
+      text-align: center;
+    }
+    #ListaCarrito {
+      list-style: none;
+      padding-left: 0;
+      max-height: 200px;
+      overflow-y: auto;
+      margin-bottom: 10px;
+    }
+    #ListaCarrito li {
+      background: #fff;
+      border-radius: 5px;
+      margin-bottom: 5px;
+      padding: 8px;
+      font-weight: 600;
+      color: #000;
+    }
+    button.vaciar {
+      background-color: #DC3545;
+      color: white;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 5px;
+      cursor: pointer;
+      width: 100%;
+      font-weight: bold;
+      transition: background-color 0.3s ease;
+    }
+    button.vaciar:hover {
+      background-color: #B52A37;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>⚽ Golazo Store</h1>
+  <p>Tu pasión, tu juego, tu tienda.</p>
+</header>
+
+<!-- Sección: Camisetas (6) -->
+<div class="seccion">
+  <h2>Camisetas</h2>
+  <div class="productos">
+    <div class="producto">
+      <img src="argentina.jpeg" alt="Camiseta Argentina" />
+      <h4>Argentina</h4>
+      <p>$60</p>
+      <button onclick="agregarAlCarrito('Camiseta Argentina', 60)">Agregar</button>
+    </div>
+    <div class="producto">
+      <img src="brasil.jpeg" alt="Camiseta Brasil" />
+      <h4>Brasil</h4>
+      <p>$62</p>
+      <button onclick="agregarAlCarrito('Camiseta Brasil', 62)">Agregar</button>
+    </div>
+    <div class="producto">
+      <img src="españa.jpeg" alt="Camiseta España" />
+      <h4>España</h4>
+      <p>$65</p>
+      <button onclick="agregarAlCarrito('Camiseta España', 65)">Agregar</button>
+    </div>
+    <div class="producto">
+      <img src="alemania.jpeg" alt="Camiseta Alemania" />
+      <h4>Alemania</h4>
+      <p>$58</p>
+      <button onclick="agregarAlCarrito('Camiseta Alemania', 58)">Agregar</button>
+    </div>
+    <div class="producto">
+      <img src="francia.jpeg" alt="Camiseta Francia" />
+      <h4>Francia</h4>
+      <p>$70</p>
+      <button onclick="agregarAlCarrito('Camiseta Francia', 70)">Agregar</button>
+    </div>
+    <div class="producto">
+      <img src="inglaterra.jpeg" alt="Camiseta Inglaterra" />
+      <h4>Inglaterra</h4>
+      <p>$68</p>
+      <button onclick="agregarAlCarrito('Camiseta Inglaterra', 68)">Agregar</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- Sección: Balones (6) -->
+<div class="seccion">
+  <h2>Balones</h2>
+  <div class="productos">
+    <div class="producto">
+      <img src="fifa.jpeg" alt="Balón FIFA" />
+      <h4>Balón Oficial FIFA</h4>
+      <p>$45</p>
+      <button onclick="agregarAlCarrito('Balón Oficial FIFA', 45)">Agregar</button>
+    </div>
+    <div class="producto">
+      <img src="nike.jpeg" alt="Balón Nike" />
+      <h4>Balón Nike</h4>
+      <p>$40</p>
+      <button onclick="agregarAlCarrito('Balón Nike', 40)">Agregar</button>
+    </div>
+    <div class="producto">
+      <img src="adidas.jpeg" alt="Balón Adidas" />
+      <h4>Balón Adidas</h4>
+      <p>$42</p>
+      <button onclick="agregarAlCarrito('Balón Adidas', 42)">Agregar</button>
+    </div>
+    <div class="producto">
+      <img src="puma.jpeg" alt="Balón Puma" />
+      <h4>Balón Puma</h4>
+      <p>$38</p>
+      <button onclick="agregarAlCarrito('Balón Puma', 38)">Agregar</button>
+    </div>
+    <div class="producto">
+      <img src="select.jpeg" alt="Balón Select" />
+      <h4>Balón Select</h4>
+      <p>$36</p>
+      <button onclick="agregarAlCarrito('Balón Select', 36)">Agregar</button>
+    </div>
+    <div class="producto">
+      <img src="mitre.jpeg" alt="Balón Mitre" />
+      <h4>Balón Mitre</h4>
+      <p>$39</p>
+      <button onclick="agregarAlCarrito('Balón Mitre', 39)">Agregar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Sección: Accesorios (6) -->
+<div class="seccion">
+  <h2>Accesorios</h2>
+  <div class="productos">
+    <div class="producto">
+      <img src="guantes.jpeg" alt="Guantes de portero" />
+      <h4>Guantes de portero</h4>
+      <p>$25</p>
+      <button onclick="agregarAlCarrito('Guantes de portero', 25)">Agregar</button>
+    </div>
+    <div class="producto">
+      <img src="canilleras.jpeg" alt="Canilleras" />
+      <h4>Canilleras</h4>
+      <p>$15</p>
+      <button onclick="agregarAlCarrito('Canilleras', 15)">Agregar</button>
+    </div>
+    <div class="producto">
+      <img src="medias.jpeg" alt="Medias deportivas" />
+      <h4>Medias deportivas</h4>
+      <p>$10</p>
+      <button onclick="agregarAlCarrito('Medias deportivas', 10)">Agregar</button>
+    </div>
+    <div class="producto">
+      <img src="cintas.jpeg" alt="Cinta para la cabeza" />
+      <h4>Cinta para la cabeza</h4>
+      <p>$8</p>
+      <button onclick="agregarAlCarrito('Cinta para la cabeza', 8)">Agregar</button>
+    </div>
+    <div class="producto">
+      <img src="gorra.jpeg" alt="Gorra deportiva" />
+      <h4>Gorra deportiva</h4>
+      <p>$12</p>
+      <button onclick="agregarAlCarrito('Gorra deportiva', 12)">Agregar</button>
+    </div>
+    <div class="producto">
+      <img src="mochila.jpeg" alt="Bolso deportivo" />
+      <h4>Bolso deportivo</h4>
+      <p>$30</p>
+      <button onclick="agregarAlCarrito('Bolso deportivo', 30)">Agregar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Carrito -->
+<div class="carrito">
+  <h3>🛒 Carrito de compras</h3>
+  <ul id="ListaCarrito"></ul>
+  <p><strong>Total:</strong> $<span id="total">0</span></p>
+  <button class="vaciar" onclick="vaciarCarrito()">Vaciar Carrito</button>
+</div>
+
+<!-- Scripts -->
+<script>
+  function agregarAlCarrito(nombre, precio) {
+    const carrito = JSON.parse(localStorage.getItem('carrito')) || [];
+    carrito.push({ nombre, precio });
+    localStorage.setItem('carrito', JSON.stringify(carrito));
+    mostrarCarrito();
+  }
+
+  function mostrarCarrito() {
+    const lista = document.getElementById('ListaCarrito');
+    const totalSpan = document.getElementById('total');
+    const carrito = JSON.parse(localStorage.getItem('carrito')) || [];
+
+    lista.innerHTML = '';
+    let total = 0;
+
+    carrito.forEach(producto => {
+      const li = document.createElement('li');
+      li.textContent = `${producto.nombre} - $${producto.precio}`;
+      lista.appendChild(li);
+      total += producto.precio;
+    });
+
+    totalSpan.textContent = total;
+  }
+
+  function vaciarCarrito() {
+    localStorage.removeItem('carrito');
+    mostrarCarrito();
+  }
+
+  // Mostrar carrito al cargar la página
+  mostrarCarrito();
+</script>
+
+</body>
+</html>
